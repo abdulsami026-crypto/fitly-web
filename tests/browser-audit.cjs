@@ -1,8 +1,9 @@
 const fs=require('node:fs');
 const {chromium}=require('playwright-core');
 const axePath=require.resolve('axe-core/axe.min.js');
-const BASE='https://abdulsami026-crypto.github.io/fitly-web/';
-const urls=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).filter(x=>x.startsWith(BASE));
+const PUBLIC_BASE='https://abdulsami026-crypto.github.io/fitly-web/';
+const BASE=process.env.BASE_URL || PUBLIC_BASE;
+const urls=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).filter(x=>x.startsWith(PUBLIC_BASE)).map(x=>BASE+x.slice(PUBLIC_BASE.length));
 const tags=['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa'];
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});

@@ -7,6 +7,9 @@ on:
       - '.github/workflows/browser-audit.yml'
       - 'tests/browser-audit.cjs'
       - 'tests/lighthouse-summary.cjs'
+      - '**/*.html'
+      - 'css/**'
+      - 'js/tools/**'
   workflow_dispatch:
 
 permissions:
@@ -55,8 +58,17 @@ jobs:
           node-version: '24'
       - name: Install pinned browser audit tools
         run: npm install --prefix "$RUNNER_TEMP/fitly-audit" --no-audit --no-fund --no-save playwright-core@1.57.0 axe-core@4.14.0
-      - name: Inspect deployed pages and mobile widths
+      - name: Serve checkout for pre-deployment accessibility checks
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p "$RUNNER_TEMP/fitly-site"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/fitly-site/fitly-web"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/fitly-site" > "$RUNNER_TEMP/fitly-http.log" 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/fitly-web/ >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Inspect pages and mobile widths
         env:
+          BASE_URL: ${{ github.event_name == 'push' && 'http://127.0.0.1:8765/fitly-web/' || 'https://abdulsami026-crypto.github.io/fitly-web/' }}
           NODE_PATH: ${{ runner.temp }}/fitly-audit/node_modules
         run: node tests/browser-audit.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
