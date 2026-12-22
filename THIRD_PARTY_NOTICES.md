@@ -15,6 +15,8 @@ The MIT license at the repository root applies to Fitly's original code only. Th
 | Bricolage Grotesque | SIL OFL 1.1 | [Source](https://github.com/ateliertriay/bricolage) |
 | Public Sans | SIL OFL 1.1 | [Source](https://github.com/uswds/public-sans) |
 
+See the [asset inventory](docs/DEPENDENCY_INVENTORY.md) for blob-level evidence and outstanding provenance work.
+
 ## Known limitations
 
 - The bundled heic2any/libheif decoder has been removed from the current distribution following an [upstream licensing concern](https://github.com/alexcorvi/heic2any/issues/59). HEIC decoding now relies on browser-native support. Old Git history may still contain the asset; history cleanup and any historical obligations require separate review.

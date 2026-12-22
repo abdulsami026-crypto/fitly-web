@@ -45,7 +45,7 @@ Open http://localhost:8000 in a browser. Use localhost rather than opening HTML 
 
 [![Static checks](https://github.com/abdulsami026-crypto/fitly-web/actions/workflows/quality.yml/badge.svg)](https://github.com/abdulsami026-crypto/fitly-web/actions/workflows/quality.yml)
 
-The automated GitHub Actions workflow runs the static checks on pushes and pull requests.
+The automated GitHub Actions workflow runs the static checks on pushes and pull requests. The [browser audit](https://github.com/abdulsami026-crypto/fitly-web/actions/workflows/browser-audit.yml) measures Lighthouse scores and checks sitemap pages at mobile and desktop widths.
 
 ```sh
 python3 tests/check_homepage.py
@@ -71,6 +71,6 @@ Bug fixes, translations, accessibility improvements, tests and well-documented t
 
 ## License
 
-Fitly's original code is available under the [MIT License](LICENSE), copyright Abdul Sami. Bundled third-party code, fonts, model and language data retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Fitly name and brand artwork are not granted under the code license. Third-party provenance is under review.
+Fitly's original code is available under the [MIT License](LICENSE), copyright Abdul Sami. Bundled third-party code, fonts, model and language data retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [dependency inventory](docs/DEPENDENCY_INVENTORY.md). The Fitly name and brand artwork are not granted under the code license. Third-party provenance is under review.
 
 Maintained by [Abdul Sami](https://github.com/abdulsami026-crypto).

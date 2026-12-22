@@ -45,9 +45,9 @@
   }
   if(typeof module!=='undefined'&&module.exports)module.exports={rasterScale,optimize,rasterize,savings,PRESETS};
   if(typeof document==='undefined')return;
-  const $=id=>document.getElementById(id), F=window.Fitly, VENDOR=new URL('../vendor/pdfjs/',document.currentScript.src).href;
+  const $=id=>document.getElementById(id), F=window.Fitly, VENDOR=new URL('../vendor/pdfjs/',document.currentScript.src).href, LIB_URL=new URL('../vendor/pdf-lib.min.js',document.currentScript.src).href;
   const input=$('pc-file'),mode=$('pc-mode'),go=$('pc-go'),clear=$('pc-clear'),download=$('pc-download'),cancel=$('pc-cancel'),status=$('pc-status'),result=$('pc-result'),ack=$('pc-ack'),ackrow=$('pc-ackrow'),progressBar=$('pc-progress');
-  let file=null,output=null,busy=false,cancelRequested=false,pdfjsPromise=null;
+  let file=null,output=null,busy=false,cancelRequested=false,pdfjsPromise=null, pdfLibPromise=null;
   const say=(txt)=>{status.textContent=txt;};
   const opts=()=>{ackrow.hidden=mode.value==='optimize';go.disabled=!file||busy||(!ackrow.hidden&&!ack.checked);input.disabled=busy;mode.disabled=busy;ack.disabled=busy;clear.disabled=!file||busy;cancel.hidden=!busy;cancel.disabled=cancelRequested;download.disabled=!output||busy;};
   function resetResult(){output=null;result.hidden=true;progressBar.hidden=true;opts();}
@@ -64,6 +64,16 @@
   clear.onclick=()=>{file=null;ack.checked=false;resetResult();say('Choose a PDF to get started.');opts();};
   cancel.onclick=()=>{cancelRequested=true;say('Cancelling after the current operation…');opts();};
   const check=()=>{if(cancelRequested)throw new Error('Cancelled');};
+  async function getPdfLib(){
+    if(window.PDFLib?.PDFDocument) return window.PDFLib;
+    if(!pdfLibPromise) pdfLibPromise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');script.src=LIB_URL;
+      script.onload=()=>window.PDFLib?.PDFDocument?resolve(window.PDFLib):reject(new Error('PDF processor unavailable'));
+      script.onerror=()=>{script.remove();reject(new Error('PDF processor unavailable'));};
+      document.head.append(script);
+    }).catch(e=>{pdfLibPromise=null;throw e;});
+    return pdfLibPromise;
+  }
   async function getPdfjs(){
     if(!pdfjsPromise)pdfjsPromise=import(VENDOR+'pdf.min.mjs').then(mod=>{mod.GlobalWorkerOptions.workerSrc=VENDOR+'pdf.worker.min.mjs';return mod;}).catch(e=>{pdfjsPromise=null;throw e;});
     return pdfjsPromise;
@@ -74,14 +84,14 @@
     if(go.disabled||!file)return;
     resetResult();busy=true;cancelRequested=false;opts();progressBar.hidden=false;progressBar.removeAttribute('value');
     try {
-      if(!window.PDFLib)throw new Error('PDF processor did not load. Refresh the page.');
+      say('Loading the on-device PDF processor…');const lib=await getPdfLib();check();
       say('Reading your PDF locally…');const data=new Uint8Array(await file.arrayBuffer());check();
       const selected=mode.value;
       let r;
-      if(selected==='optimize'){say('Optimizing the PDF structure…');r=await optimize(window.PDFLib.PDFDocument,data);}
+      if(selected==='optimize'){say('Optimizing the PDF structure…');r=await optimize(lib.PDFDocument,data);}
       else{
         say('Loading the on-device PDF reader…');const mod=await getPdfjs();check();
-        r=await rasterize(window.PDFLib.PDFDocument,mod,data,PRESETS[selected],createCanvas,jpeg,(n,total)=>{progressBar.max=total;progressBar.value=n-1;say('Compressing page '+n+' of '+total+'…');},check);
+        r=await rasterize(lib.PDFDocument,mod,data,PRESETS[selected],createCanvas,jpeg,(n,total)=>{progressBar.max=total;progressBar.value=n-1;say('Compressing page '+n+' of '+total+'…');},check);
       }
       check();
       if(r.bytes.length>=file.size){say('This mode did not produce a smaller file. Your original is unchanged. Try a different mode if appropriate.');return;}

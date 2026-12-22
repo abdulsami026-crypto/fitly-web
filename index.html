@@ -15,7 +15,8 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=17">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fitly","url":"https://abdulsami026-crypto.github.io/fitly-web/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <meta name="google-site-verification" content="-MIGs3en13X7J1A0YyxDrPbyanJtxchhKtQJ3FS7Sxc">
 <meta name="msvalidate.01" content="871D83718A302D250A18E3494E5914A1">
@@ -569,8 +570,8 @@
       <p>File tools that never upload your files. Free, offline, and on your device.</p>
     </div>
     <div class="foot-cols">
-      <div><h4>Site</h4><ul><li><a href="about/">About</a></li><li><a href="privacy/">Privacy</a></li><li><a href="contact/">Contact</a></li><li><a href="https://github.com/abdulsami026-crypto/fitly-web">Source code on GitHub</a></li><li><a href="https://github.com/abdulsami026-crypto/fitly-web/issues/new/choose">Report a bug or suggest a tool</a></li></ul></div>
-      <div><h4>The promise</h4><ul><li>No uploads</li><li>No sign-up</li><li>No watermark</li><li>Works offline</li></ul></div>
+      <div><h2>Site</h2><ul><li><a href="about/">About</a></li><li><a href="privacy/">Privacy</a></li><li><a href="contact/">Contact</a></li><li><a href="https://github.com/abdulsami026-crypto/fitly-web">Source code on GitHub</a></li><li><a href="https://github.com/abdulsami026-crypto/fitly-web/issues/new/choose">Report a bug or suggest a tool</a></li></ul></div>
+      <div><h2>The promise</h2><ul><li>No uploads</li><li>No sign-up</li><li>No watermark</li><li>Works offline</li></ul></div>
     </div>
   </div>
   <div class="foot-bar"><span>© 2026 Fitly. Your files never leave your device.</span><span>Made to fit.</span></div>
@@ -604,7 +605,7 @@
     cur=i;
     tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i?'true':'false'));
     panes.forEach((p,k)=>{p.classList.toggle('active',k===i);p.setAttribute('aria-hidden',k===i?'false':'true')});
-    thumbs.forEach((p,k)=>{p.setAttribute('aria-current',k===i?'true':'false');const f=p.querySelector('i');if(f){f.style.animation='none';void f.offsetWidth;f.style.animation='';}});
+    thumbs.forEach((p,k)=>{p.setAttribute('aria-current',k===i?'true':'false');});
     pill.innerHTML=pills[i]; url.textContent=names[i];
   }
   function play(){ stop(); if(reduce||small.matches||document.hidden||paused) return; timer=setInterval(()=>go((cur+1)%panes.length),4200); }

@@ -379,7 +379,7 @@ body.landing .foot-brand{max-width:34ch}
 body.landing .foot-brand .brand{color:#fff}
 body.landing .foot-brand p{margin:12px 0 0;font-size:14.5px}
 body.landing .foot-cols{display:flex;gap:56px;flex-wrap:wrap}
-body.landing .foot-cols h4{color:#fff;font-family:var(--display);font-size:1rem;margin:0 0 12px;letter-spacing:-.01em}
+body.landing .foot-cols h2{color:#fff;font-family:var(--display);font-size:1rem;margin:0 0 12px;letter-spacing:-.01em}
 body.landing .foot-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
 body.landing .foot-cols a{color:#aeb9cc;text-decoration:none}
 body.landing .foot-cols a:hover{color:#fff}
