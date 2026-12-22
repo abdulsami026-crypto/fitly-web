@@ -1,0 +1,66 @@
+name: Browser audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/browser-audit.yml'
+      - 'tests/browser-audit.cjs'
+      - 'tests/lighthouse-summary.cjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Install pinned audit tool
+        run: npm install --prefix "$RUNNER_TEMP/fitly-audit" --no-audit --no-fund --no-save lighthouse@13.8.0
+      - name: Measure live public pages
+        env:
+          BASE_URL: https://abdulsami026-crypto.github.io/fitly-web/
+        run: |
+          mkdir -p audit-results
+          export CHROME_PATH="$(command -v google-chrome)"
+          for page in home image-resizer pdf-compressor; do
+            url="$BASE_URL"
+            if [ "$page" != home ]; then url="$BASE_URL$page/"; fi
+            for device in mobile desktop; do
+              preset=()
+              if [ "$device" = desktop ]; then preset=(--preset=desktop); fi
+              "$RUNNER_TEMP/fitly-audit/node_modules/.bin/lighthouse" "$url" "${preset[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output-path="audit-results/$page-$device.json" --quiet
+              node tests/lighthouse-summary.cjs "audit-results/$page-$device.json"
+            done
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: audit-results
+
+  accessibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Install pinned browser audit tools
+        run: npm install --prefix "$RUNNER_TEMP/fitly-audit" --no-audit --no-fund --no-save playwright-core@1.57.0 axe-core@4.14.0
+      - name: Inspect deployed pages and mobile widths
+        env:
+          NODE_PATH: ${{ runner.temp }}/fitly-audit/node_modules
+        run: node tests/browser-audit.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: accessibility-reports
+          path: audit-results
