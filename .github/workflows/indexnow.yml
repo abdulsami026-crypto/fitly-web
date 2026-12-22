@@ -1,0 +1,39 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'css/**'
+      - 'js/**'
+      - 'fonts/**'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'icon.svg'
+      - 'og.png'
+      - 'sitemap.xml'
+      - '5a3408d812df75734b15fcdfc9c992d5.txt'
+      - 'scripts/indexnow.py'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  notify-search-engines:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Wait for successful deployment and submit changed URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/indexnow.py

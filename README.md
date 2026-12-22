@@ -55,6 +55,10 @@ python3 tests/check_links.py
 
 These static checks do not replace real browser or assistive-technology testing. See the [audit notes](docs/AUDIT.md).
 
+## Search discovery
+
+Fitly publishes a sitemap and uses [IndexNow notifications](docs/INDEXNOW.md) after successful deployments to inform participating search engines about changed URLs.
+
 ## Contributing
 
 Bug fixes, translations, accessibility improvements, tests and well-documented tool ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
