@@ -13,3 +13,7 @@ Cover sensitive areas in JPG, PNG and WebP images with opaque black rectangles, 
 ## PDF compressor
 
 Optimize PDF structure or compress scanned documents with image-based presets. Local processing, size comparison, cancellation and smaller-file-only export. Image-based compression removes searchable text, interactive elements and signatures; keep the original and review output. Limits: 50 MB, 100 pages.
+
+## Image metadata remover
+
+Inspect common JPEG, PNG and WebP metadata blocks, then re-encode still images to PNG or JPG without copying their source metadata. The export is checked for common descriptive metadata before download. Limits: 20 MB, 24 megapixels; not a forensic scanner, no guarantee of anonymity. Original files remain unchanged.
