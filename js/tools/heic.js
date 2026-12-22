@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const list = $('list'), goBtn = $('go'), dlBtn = $('dlall'), clearBtn = $('clear'), status = $('status');
   let items = [];
-  let enginePromise = null;
+  let busy = false;
 
   dropzone($('drop'), $('file'), files => {
     files.forEach(f => items.push({ file: f, out: null, status: 'Ready' }));
@@ -15,7 +15,7 @@
 
   function render() {
     list.hidden = !items.length;
-    goBtn.disabled = clearBtn.disabled = !items.length;
+    goBtn.disabled = clearBtn.disabled = busy || !items.length;
     dlBtn.disabled = !items.some(i => i.out);
     list.className = 'files'; list.innerHTML = '';
     items.forEach((it, idx) => {
@@ -30,53 +30,49 @@
       const b = document.createElement('button'); b.className = 'btn ghost'; b.textContent = 'Download'; b.disabled = !o;
       b.onclick = () => download(o.blob, outName(it));
       const r = document.createElement('button'); r.className = 'btn ghost'; r.textContent = 'Remove';
+      r.disabled = busy;
       r.onclick = () => { o && URL.revokeObjectURL(o.url); items.splice(idx, 1); render(); };
       acts.append(b, r); row.append(img, mid, acts); list.append(row);
     });
   }
 
-  function loadEngine() {
-    if (enginePromise) return enginePromise;
-    enginePromise = new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = new URL('../js/vendor/heic2any.min.js', location.href).href;
-      s.onload = () => { window.heic2any ? res() : rej(new Error('HEIC engine failed to start')); };
-      s.onerror = () => rej(new Error('HEIC engine failed to download'));
-      document.head.appendChild(s);
-    });
-    return enginePromise;
-  }
-
   async function convert(it) {
-    await loadEngine();
     const type = $('fmt').value, q = +$('q').value / 100;
-    let out = await window.heic2any({ blob: it.file, toType: type, quality: q });
-    if (Array.isArray(out)) out = out[0]; // multi-image HEIF: take the main photo
-    const bmp = await createImageBitmap(out);
-    const r = { blob: out, url: URL.createObjectURL(out), w: bmp.width, h: bmp.height, type };
-    bmp.close && bmp.close();
-    return r;
+    const inputURL = URL.createObjectURL(it.file);
+    const image = new Image();
+    let canvas;
+    try {
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(new Error('Unsupported image format'));
+        image.src = inputURL;
+      });
+      canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas unavailable');
+      if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+      ctx.drawImage(image, 0, 0);
+      const blob = await new Promise((resolve, reject) => canvas.toBlob(b => b && b.type === type ? resolve(b) : reject(new Error('Export failed')), type, q));
+      return { blob, url: URL.createObjectURL(blob), w: canvas.width, h: canvas.height, type };
+    } finally { URL.revokeObjectURL(inputURL); if (canvas) { canvas.width = 0; canvas.height = 0; } }
   }
 
   const syncQ = () => { $('qrow').hidden = $('fmt').value === 'image/png'; $('qv').textContent = $('q').value + '%'; };
   $('fmt').onchange = syncQ; $('q').oninput = syncQ; syncQ();
 
   goBtn.onclick = async () => {
-    goBtn.disabled = true;
-    status.textContent = 'Loading the HEIC engine — a one-time download, then it works offline.';
-    try { await loadEngine(); } catch (e) {
-      status.textContent = 'The HEIC engine needs a connection the first time (one download, then it works offline).';
-      goBtn.disabled = false; return;
-    }
-    status.textContent = 'Converting…';
+    busy = true; render();
+    status.textContent = 'Converting with your browser…';
     for (const it of items) {
       it.status = 'Working…'; render();
       try { it.out && URL.revokeObjectURL(it.out.url); it.out = await convert(it); }
-      catch (e) { it.out = null; it.status = 'Could not convert this file'; }
+      catch (e) { it.out = null; it.status = 'Could not convert — HEIC may not be supported by this browser'; }
       render();
     }
-    status.textContent = 'Done. Download each file, or all of them as a ZIP.';
-    goBtn.disabled = false;
+    const count = items.filter(i => i.out).length;
+    status.textContent = count ? count + ' converted. Download successful files.' : 'No files converted. Your browser may not support HEIC decoding.';
+    busy = false; render();
   };
 
   dlBtn.onclick = async () => {

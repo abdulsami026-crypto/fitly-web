@@ -594,3 +594,8 @@ body.landing .toolrow .goodfor span{min-width:0;overflow-wrap:anywhere}
   body.landing .toolrow .vis .qr-flex{flex-wrap:wrap}
 }
 @media(max-width:380px){body.landing .toolrow .goodfor{flex-wrap:wrap}body.landing .toolrow .goodfor span{flex-basis:100%}}
+
+/* Accessibility: strong focus and control boundaries. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #2942a6;outline-offset:3px}
+:where(input:not([type=range]):not([type=file]),select,textarea){border-color:#78869d}
+:where([id],a,button,input,select,textarea,summary){scroll-margin-top:7rem}

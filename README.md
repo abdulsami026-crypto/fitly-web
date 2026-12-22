@@ -1,19 +1,63 @@
 # Fitly
 
-Free file tools that run 100% in the browser. No uploads, no server.
+**Free, privacy-minded file tools that run in your browser.** Resize images, edit PDFs, generate codes and more — no account needed.
 
-Live site: https://abdulsami026-crypto.github.io/fitly-web/
+[Open Fitly](https://abdulsami026-crypto.github.io/fitly-web/) · [Report a bug](https://github.com/abdulsami026-crypto/fitly-web/issues) · [Contribute](CONTRIBUTING.md)
 
-Tools: image resizer (to 20/50/100/200/500 KB or 1 MB), image converter, image to PDF, QR code generator, word counter. Works offline after the first visit.
+## Tools
 
-## Image redactor
+| Tool | Tool |
+| --- | --- |
+| [Image resizer](https://abdulsami026-crypto.github.io/fitly-web/image-resizer/) | [Passport photo maker](https://abdulsami026-crypto.github.io/fitly-web/passport-photo-maker/) |
+| [Image converter](https://abdulsami026-crypto.github.io/fitly-web/image-converter/) | [HEIC to JPG (supported browsers)](https://abdulsami026-crypto.github.io/fitly-web/heic-to-jpg/) |
+| [Crop & rotate](https://abdulsami026-crypto.github.io/fitly-web/crop-rotate/) | [Background remover](https://abdulsami026-crypto.github.io/fitly-web/background-remover/) |
+| [Signature maker](https://abdulsami026-crypto.github.io/fitly-web/signature-maker/) | [Image redactor](https://abdulsami026-crypto.github.io/fitly-web/image-redactor/) |
+| [Image metadata remover](https://abdulsami026-crypto.github.io/fitly-web/image-metadata-remover/) | [Merge & split PDF](https://abdulsami026-crypto.github.io/fitly-web/pdf-merge-split/) |
+| [Images to PDF](https://abdulsami026-crypto.github.io/fitly-web/image-to-pdf/) | [PDF to JPG](https://abdulsami026-crypto.github.io/fitly-web/pdf-to-jpg/) |
+| [PDF pages](https://abdulsami026-crypto.github.io/fitly-web/pdf-pages/) | [PDF compressor](https://abdulsami026-crypto.github.io/fitly-web/pdf-compressor/) |
+| [Image to text (OCR)](https://abdulsami026-crypto.github.io/fitly-web/image-to-text/) | [QR code generator](https://abdulsami026-crypto.github.io/fitly-web/qr-code-generator/) |
+| [Barcode generator](https://abdulsami026-crypto.github.io/fitly-web/barcode-generator/) | [Word counter](https://abdulsami026-crypto.github.io/fitly-web/word-counter/) |
 
-Cover sensitive areas in JPG, PNG and WebP images with opaque black rectangles, using touch, mouse or numeric coordinates, and export a new flattened PNG. Original files are not changed. No uploads or external dependencies on this tool page. Inspect the saved image before sharing.
+## Why Fitly?
+- File processing takes place on the user's device.
+- Static site: HTML, CSS and JavaScript, hosted on GitHub Pages.
+- No account or paid API needed for the included tools.
+- Offline use after the necessary page and engine assets have been cached.
+- Designed for mobile and desktop; accessible controls and keyboard navigation are ongoing priorities.
 
-## PDF compressor
+Some pages use GoatCounter for site visits; see the [privacy notice](https://abdulsami026-crypto.github.io/fitly-web/privacy/). HEIC conversion currently requires browser-native HEIC decoding and is unavailable on browsers without it. OCR and background removal results should be checked manually.
 
-Optimize PDF structure or compress scanned documents with image-based presets. Local processing, size comparison, cancellation and smaller-file-only export. Image-based compression removes searchable text, interactive elements and signatures; keep the original and review output. Limits: 50 MB, 100 pages.
+## Run locally
 
-## Image metadata remover
+```sh
+git clone https://github.com/abdulsami026-crypto/fitly-web.git
+cd fitly-web
+python3 -m http.server 8000
+```
 
-Inspect common JPEG, PNG and WebP metadata blocks, then re-encode still images to PNG or JPG without copying their source metadata. The export is checked for common descriptive metadata before download. Limits: 20 MB, 24 megapixels; not a forensic scanner, no guarantee of anonymity. Original files remain unchanged.
+Open http://localhost:8000 in a browser. Use localhost rather than opening HTML files directly; service workers require a secure context or localhost.
+
+## Checks
+
+```sh
+python3 tests/check_homepage.py
+python3 tests/check_site.py
+```
+
+These static checks do not replace real browser or assistive-technology testing. See the [audit notes](docs/AUDIT.md).
+
+## Contributing
+
+Bug fixes, translations, accessibility improvements, tests and well-documented tool ideas are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## Roadmap
+- Restore broader HEIC support using a properly licensed decoder and reproducible build.
+- Expand mobile, screen reader and cross-browser regression checks.
+- Record exact dependency versions and complete transitive license review.
+- Measure real-world performance and improve expensive tool initialization.
+
+## License
+
+Fitly's original code is available under the [MIT License](LICENSE), copyright Abdul Sami. Bundled third-party code, fonts, model and language data retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Fitly name and brand artwork are not granted under the code license. Third-party provenance is under review.
+
+Maintained by [Abdul Sami](https://github.com/abdulsami026-crypto).
