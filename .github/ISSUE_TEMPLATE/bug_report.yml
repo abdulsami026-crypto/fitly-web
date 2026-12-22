@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem with Fitly.
+title: "[Bug]: "
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or page URL
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Use non-sensitive sample files. Do not share private documents or images.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, version, OS and device
+    validations:
+      required: true

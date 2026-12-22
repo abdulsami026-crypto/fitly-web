@@ -1,8 +1,12 @@
 # Fitly
 
+[![Fitly — 18 free file tools, private processing, open-source original code](og.png)](https://abdulsami026-crypto.github.io/fitly-web/)
+
 **Free, privacy-minded file tools that run in your browser.** Resize images, edit PDFs, generate codes and more — no account needed.
 
 [Open Fitly](https://abdulsami026-crypto.github.io/fitly-web/) · [Report a bug](https://github.com/abdulsami026-crypto/fitly-web/issues) · [Contribute](CONTRIBUTING.md)
+
+If Fitly helps you, consider starring this repository or sharing it with someone who needs a file tool. Feedback and contributions are welcome.
 
 ## Tools
 
