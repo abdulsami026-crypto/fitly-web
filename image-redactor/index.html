@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Redactor — Fitly</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://abdulsami026-crypto.github.io/fitly-web/image-redactor/">
+<meta name="theme-color" content="#3a54e8">
+<meta name="description" content="Cover sensitive details in a photo or screenshot with solid black blocks and export a flattened PNG, entirely in your browser.">
+<style>
+:root{color-scheme:light;--blue:#3a54e8;--ink:#17233d;--muted:#526079;--line:#dce2ee;--bg:#f5f7fc;--lime:#c9f26b; font-family:system-ui,-apple-system,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}header{background:#fff;border-bottom:1px solid var(--line)}.top,main,footer{max-width:1120px;margin:auto;padding:22px 24px}.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:24px;letter-spacing:-1px; text-decoration:none;color:var(--ink)}.logo{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--blue);color:var(--lime);font-size:21px}.home{color:var(--blue);font-size:14px;font-weight:650}h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-1.8px;margin:28px 0 12px}h2{font-size:21px;letter-spacing:-.4px;margin:0 0 12px}.lede{font-size:18px;line-height:1.6;max-width:700px;color:var(--muted);margin:0 0 28px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 30px #20326009}.upload{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.file-wrap{position:relative;display:inline-flex;align-items:center;min-height:44px}.file-wrap input{position:absolute;opacity:0;inset:0;width:100%;cursor:pointer}.file-wrap:focus-within{outline:3px solid #17233d;outline-offset:4px;border-radius:10px}.btn,button{border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:700;padding:12px 16px;min-height:44px;cursor:pointer;text-align:center}.secondary{background:#edf0fb;color:#263c9e}.danger{background:#fff0f0;color:#8c2832}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #17233d;outline-offset:3px}.hint,.status{font-size:14px;color:var(--muted);line-height:1.5}.status{min-height:24px;margin:12px 0}.status.error{color:#a02134}.editor{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;margin-top:18px}.stage{background:#e9edf5;border-radius:13px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:220px;overflow:hidden}.stage canvas{display:block;max-width:100%;height:auto;max-height:65vh;object-fit:contain;touch-action:none;cursor:crosshair;box-shadow:0 3px 12px #18223c33;user-select:none}.controls{border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.controls h2{font-size:18px}.coordinates{display:grid;grid-template-columns:1fr 1fr;gap:12px}.coordinates label{font-size:13px;font-weight:650}.coordinates input{display:block;margin-top:5px;width:100%;min-width:0;padding:9px;border:1px solid #9aa9c4;border-radius:7px;font:inherit}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.wide{width:100%}.notice{margin-top:14px;border-radius:10px;background:#edf5da;padding:12px;font-size:14px;line-height:1.5;color:#324c19}.empty{border:2px dashed #b9c7e3;background:#f8faff;border-radius:14px;min-height:220px;display:grid;place-items:center;text-align:center;padding:22px;margin-top:16px}.empty strong{display:block;font-size:18px;margin:10px}.empty p{margin:4px;color:var(--muted)}.info{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}.info section{padding:18px 0}.info p,.info li{color:var(--muted);line-height:1.6}.info ol{padding-left:22px}.privacy{font-size:13px;font-weight:700;color:#365823;background:#e9f5d6;padding:6px 10px;border-radius:8px}footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted);padding-bottom:35px}@media(max-width:720px){.editor,.info{grid-template-columns:1fr}.top,main,footer{padding:18px 16px}.panel{padding:14px}.stage{padding:7px}.upload{align-items:start}.controls{padding:14px}.privacy{max-width:100%}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="../"><span class="logo" aria-hidden="true">⌗</span>Fitly</a><a class="home" href="../">All tools</a></div></header>
+<main>
+<h1>Image redactor</h1>
+<p class="lede">Hide private information in screenshots and photos before you share them. Draw solid black blocks over sensitive details, then export a new PNG.</p>
+<div class="panel">
+<div class="upload"><label class="file-wrap"><span class="btn">Choose image</span><input id="file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Choose a JPG, PNG or WebP image"></label><span class="privacy">Files stay on your device</span></div>
+<p id="status" class="status" role="status" aria-live="polite">JPG, PNG or WebP · Up to 20 MB and 24 megapixels.</p>
+<div class="empty" id="empty"><div><span aria-hidden="true" style="font-size:35px;color:#3a54e8">▧</span><strong>Your image preview goes here</strong><p>Choose an image to get started.</p></div></div>
+<section id="editor" class="editor" hidden>
+<div><div id="stage" class="stage"><canvas id="canvas" aria-label="Image preview. Drag to draw a solid redaction rectangle. You can also enter its coordinates in the fields beside the image."></canvas></div><p id="dimensions" class="hint"></p><p class="hint">Drag across the image with a finger or mouse to cover an area.</p></div>
+<div class="controls"><h2>Redaction controls</h2>
+<p class="hint">Or add a rectangle using pixel coordinates. X and Y start at the upper-left corner.</p>
+<div class="coordinates"><label for="x">Left (X)<input id="x" type="number" min="0" step="1" value="0"></label><label for="y">Top (Y)<input id="y" type="number" min="0" step="1" value="0"></label><label for="w">Width<input id="w" type="number" min="1" step="1" value="100"></label><label for="h">Height<input id="h" type="number" min="1" step="1" value="60"></label></div>
+<div class="actions"><button id="add" class="secondary wide">Add black rectangle</button><button id="undo" class="secondary" disabled>Undo</button><button id="clear" class="danger" disabled>Clear all</button></div>
+<div class="notice">The exported PNG contains solid black pixels rather than a removable overlay. Inspect every private detail before sharing.</div>
+<button id="download" class="wide" style="margin-top:14px" disabled>Download redacted PNG</button>
+</div></section>
+</div>
+<div class="info"><section><h2>How to redact an image</h2><ol><li>Choose your photo or screenshot.</li><li>Cover all sensitive information with black rectangles.</li><li>Download and inspect the new PNG before sharing.</li></ol></section><section><h2>Privacy by design</h2><p>This tool uses your browser's canvas to produce a new image; the selected file is not sent to a server. It does not edit or delete your original file. Redaction is manual: check for reflections, hidden details and any information you missed.</p></section></div>
+</main><footer>Fitly · Free browser-based file tools</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=$('canvas'), ctx=canvas.getContext('2d',{alpha:true});
+let image=null, boxes=[], start=null, preview=null, generation=0, exporting=false;
+function message(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error)}
+function controls(){const active=!!image;$('undo').disabled=!active||!boxes.length;$('clear').disabled=!active||!boxes.length;$('download').disabled=!active||!boxes.length||exporting}
+function render(){if(!image)return;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0);ctx.fillStyle='#000';for(const b of boxes)ctx.fillRect(b.x,b.y,b.w,b.h);if(preview)ctx.fillRect(preview.x,preview.y,preview.w,preview.h);controls()}
+function updateMessage(){message(boxes.length+' redaction '+(boxes.length===1?'area':'areas')+'. Review the preview before saving.')}
+function rect(a,b){const x=Math.max(0,Math.floor(Math.min(a.x,b.x))),y=Math.max(0,Math.floor(Math.min(a.y,b.y)));return{x,y,w:Math.min(canvas.width,Math.ceil(Math.max(a.x,b.x)))-x,h:Math.min(canvas.height,Math.ceil(Math.max(a.y,b.y)))-y}}
+function commit(b){if(b.w<1||b.h<1)return;boxes.push(b);preview=null;render();updateMessage()}
+$('file').addEventListener('change',async()=>{
+ const file=$('file').files[0];if(!file)return;const current=++generation;image=null;boxes=[];preview=null;start=null;exporting=false;canvas.width=1;canvas.height=1;$('editor').hidden=true;$('empty').hidden=false;controls();
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>20*1024*1024){message('Choose a JPG, PNG or WebP image no larger than 20 MB.',true);return}
+ message('Opening image…');const url=URL.createObjectURL(file);
+ try{const img=new Image();img.src=url;await img.decode();if(current!==generation)return;
+ if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>24000000||img.naturalWidth>8192||img.naturalHeight>8192)throw new Error('Choose an image up to 24 megapixels and 8,192 pixels on either side.');
+ image=img;canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.style.width='min(100%, '+(65*canvas.width/canvas.height)+'vh, '+canvas.width+'px)';canvas.style.height='auto';
+ $('dimensions').textContent=canvas.width+' × '+canvas.height+' pixels · Original dimensions retained';
+ $('x').value=0;$('y').value=0;$('w').value=Math.min(100,canvas.width);$('h').value=Math.min(60,canvas.height);
+ $('editor').hidden=false;$('empty').hidden=true;render();message('Image loaded. Draw a rectangle or enter coordinates.');
+ }catch(err){if(current===generation)message(err.message.startsWith('Choose')?err.message:'Could not open this image. Try another file.',true)}finally{URL.revokeObjectURL(url);$('file').value=''}
+});
+function point(e){const r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(canvas.width,(e.clientX-r.left)*canvas.width/r.width)),y:Math.max(0,Math.min(canvas.height,(e.clientY-r.top)*canvas.height/r.height))}}
+canvas.addEventListener('pointerdown',e=>{if(!image||start||e.button!==0)return;e.preventDefault();start={...point(e),id:e.pointerId};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!start||e.pointerId!==start.id)return;preview=rect(start,point(e));render()});
+canvas.addEventListener('pointerup',e=>{if(!start||e.pointerId!==start.id)return;const b=rect(start,point(e));start=null;preview=null;commit(b);render()});
+function cancel(e){if(start&&e.pointerId===start.id){start=null;preview=null;render()}}
+canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',cancel);
+$('add').onclick=()=>{if(!image)return;const vals=['x','y','w','h'].map(id=>$(id).value.trim());const [x,y,w,h]=vals.map(Number);if(vals.some(v=>v==='')||![x,y,w,h].every(Number.isSafeInteger)||x<0||y<0||w<1||h<1||x>=canvas.width||y>=canvas.height||w>canvas.width-x||h>canvas.height-y){message('Enter whole-number coordinates and dimensions within the image.',true);return}commit({x,y,w,h})};
+$('undo').onclick=()=>{boxes.pop();render();updateMessage()};
+$('clear').onclick=()=>{boxes=[];start=null;preview=null;render();updateMessage()};
+$('download').onclick=()=>{if(!image||!boxes.length||exporting)return;const current=generation;preview=null;start=null;render();exporting=true;controls();message('Preparing flattened PNG…');
+ try{canvas.toBlob(blob=>{if(current!==generation)return;exporting=false;controls();if(!blob){message('Could not create PNG. Try a smaller image.',true);return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fitly-redacted.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);message('PNG prepared. Open the downloaded image and inspect it before sharing.')},'image/png')}catch(e){exporting=false;controls();message('Could not export this image.',true)}};
+</script>
+</body></html>
