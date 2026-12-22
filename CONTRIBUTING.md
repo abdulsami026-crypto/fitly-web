@@ -5,7 +5,7 @@ Thank you for helping make useful file tools available to everyone.
 1. Open an issue for larger changes or fork the repository for a small fix.
 2. Create a focused branch. Keep processing local and do not introduce trackers or file uploads without maintainer review.
 3. Run the site through a local HTTP server; test the changed tool on mobile and desktop, including keyboard controls and error states. Use synthetic or non-sensitive sample files.
-4. Run `python3 tests/check_homepage.py` and `python3 tests/check_site.py`.
+4. Run `python3 tests/check_homepage.py`, `python3 tests/check_site.py` and `python3 tests/check_links.py`.
 5. Open a pull request describing the change, the tests you ran, limitations and screenshots if relevant.
 
 For new dependencies include upstream source, exact version, license text, transitive components, and reproducible build instructions where applicable. Do not add binary bundles of uncertain provenance.

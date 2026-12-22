@@ -43,9 +43,14 @@ Open http://localhost:8000 in a browser. Use localhost rather than opening HTML 
 
 ## Checks
 
+[![Static checks](https://github.com/abdulsami026-crypto/fitly-web/actions/workflows/quality.yml/badge.svg)](https://github.com/abdulsami026-crypto/fitly-web/actions/workflows/quality.yml)
+
+The automated GitHub Actions workflow runs the static checks on pushes and pull requests.
+
 ```sh
 python3 tests/check_homepage.py
 python3 tests/check_site.py
+python3 tests/check_links.py
 ```
 
 These static checks do not replace real browser or assistive-technology testing. See the [audit notes](docs/AUDIT.md).
