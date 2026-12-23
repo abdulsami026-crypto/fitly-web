@@ -68,4 +68,5 @@ $('clear').onclick=()=>{boxes=[];start=null;preview=null;render();updateMessage(
 $('download').onclick=()=>{if(!image||!boxes.length||exporting)return;const current=generation;preview=null;start=null;render();exporting=true;controls();message('Preparing flattened PNG…');
  try{canvas.toBlob(blob=>{if(current!==generation)return;exporting=false;controls();if(!blob){message('Could not create PNG. Try a smaller image.',true);return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fitly-redacted.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);message('PNG prepared. Open the downloaded image and inspect it before sharing.')},'image/png')}catch(e){exporting=false;controls();message('Could not export this image.',true)}};
 </script>
+<script src="../js/analytics.js?v=1" defer></script>
 </body></html>

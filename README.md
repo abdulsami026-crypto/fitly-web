@@ -29,7 +29,7 @@ If Fitly helps you, consider starring this repository or sharing it with someone
 - Offline use after the necessary page and engine assets have been cached.
 - Designed for mobile and desktop; accessible controls and keyboard navigation are ongoing priorities.
 
-Some pages use GoatCounter for site visits; see the [privacy notice](https://abdulsami026-crypto.github.io/fitly-web/privacy/). HEIC conversion currently requires browser-native HEIC decoding and is unavailable on browsers without it. OCR and background removal results should be checked manually.
+Optional Google Analytics 4 measures page visits only after consent on the official hosted site; see the [privacy notice](https://abdulsami026-crypto.github.io/fitly-web/privacy/). HEIC conversion currently requires browser-native HEIC decoding and is unavailable on browsers without it. OCR and background removal results should be checked manually.
 
 ## Run locally
 
