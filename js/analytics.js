@@ -2,13 +2,16 @@
 (() => {
   'use strict';
   const ID = 'G-EHP805BEMS';
-  const BASE = 'https://abdulsami026-crypto.github.io/fitly-web/';
+  const BASE = 'https://fitly.pixelforgestudio.space/';
+  const OLD_BASE = 'https://abdulsami026-crypto.github.io/fitly-web/';
+  const COOKIE_PATH = location.hostname === 'abdulsami026-crypto.github.io' ? '/fitly-web/' : '/';
   const KEY = 'fitly-analytics-consent-v1';
-  const allowed = new Set(["https://abdulsami026-crypto.github.io/fitly-web/about/","https://abdulsami026-crypto.github.io/fitly-web/background-remover/","https://abdulsami026-crypto.github.io/fitly-web/barcode-generator/","https://abdulsami026-crypto.github.io/fitly-web/contact/","https://abdulsami026-crypto.github.io/fitly-web/crop-rotate/","https://abdulsami026-crypto.github.io/fitly-web/heic-to-jpg/","https://abdulsami026-crypto.github.io/fitly-web/image-converter/","https://abdulsami026-crypto.github.io/fitly-web/image-metadata-remover/","https://abdulsami026-crypto.github.io/fitly-web/image-redactor/","https://abdulsami026-crypto.github.io/fitly-web/image-resizer/","https://abdulsami026-crypto.github.io/fitly-web/image-to-pdf/","https://abdulsami026-crypto.github.io/fitly-web/image-to-text/","https://abdulsami026-crypto.github.io/fitly-web/","https://abdulsami026-crypto.github.io/fitly-web/passport-photo-maker/","https://abdulsami026-crypto.github.io/fitly-web/pdf-compressor/","https://abdulsami026-crypto.github.io/fitly-web/pdf-merge-split/","https://abdulsami026-crypto.github.io/fitly-web/pdf-pages/","https://abdulsami026-crypto.github.io/fitly-web/pdf-to-jpg/","https://abdulsami026-crypto.github.io/fitly-web/privacy/","https://abdulsami026-crypto.github.io/fitly-web/qr-code-generator/","https://abdulsami026-crypto.github.io/fitly-web/resize-image-to-100kb/","https://abdulsami026-crypto.github.io/fitly-web/resize-image-to-150kb/","https://abdulsami026-crypto.github.io/fitly-web/resize-image-to-1mb/","https://abdulsami026-crypto.github.io/fitly-web/resize-image-to-200kb/","https://abdulsami026-crypto.github.io/fitly-web/resize-image-to-20kb/","https://abdulsami026-crypto.github.io/fitly-web/resize-image-to-30kb/","https://abdulsami026-crypto.github.io/fitly-web/resize-image-to-500kb/","https://abdulsami026-crypto.github.io/fitly-web/resize-image-to-50kb/","https://abdulsami026-crypto.github.io/fitly-web/resize-image-to-70kb/","https://abdulsami026-crypto.github.io/fitly-web/signature-maker/","https://abdulsami026-crypto.github.io/fitly-web/word-counter/"]);
+  const allowed = new Set(["https://fitly.pixelforgestudio.space/about/","https://fitly.pixelforgestudio.space/background-remover/","https://fitly.pixelforgestudio.space/barcode-generator/","https://fitly.pixelforgestudio.space/contact/","https://fitly.pixelforgestudio.space/crop-rotate/","https://fitly.pixelforgestudio.space/heic-to-jpg/","https://fitly.pixelforgestudio.space/image-converter/","https://fitly.pixelforgestudio.space/image-metadata-remover/","https://fitly.pixelforgestudio.space/image-redactor/","https://fitly.pixelforgestudio.space/image-resizer/","https://fitly.pixelforgestudio.space/image-to-pdf/","https://fitly.pixelforgestudio.space/image-to-text/","https://fitly.pixelforgestudio.space/","https://fitly.pixelforgestudio.space/passport-photo-maker/","https://fitly.pixelforgestudio.space/pdf-compressor/","https://fitly.pixelforgestudio.space/pdf-merge-split/","https://fitly.pixelforgestudio.space/pdf-pages/","https://fitly.pixelforgestudio.space/pdf-to-jpg/","https://fitly.pixelforgestudio.space/privacy/","https://fitly.pixelforgestudio.space/qr-code-generator/","https://fitly.pixelforgestudio.space/resize-image-to-100kb/","https://fitly.pixelforgestudio.space/resize-image-to-150kb/","https://fitly.pixelforgestudio.space/resize-image-to-1mb/","https://fitly.pixelforgestudio.space/resize-image-to-200kb/","https://fitly.pixelforgestudio.space/resize-image-to-20kb/","https://fitly.pixelforgestudio.space/resize-image-to-30kb/","https://fitly.pixelforgestudio.space/resize-image-to-500kb/","https://fitly.pixelforgestudio.space/resize-image-to-50kb/","https://fitly.pixelforgestudio.space/resize-image-to-70kb/","https://fitly.pixelforgestudio.space/signature-maker/","https://fitly.pixelforgestudio.space/word-counter/"]);
   const canonical = document.querySelector('link[rel="canonical"]')?.href;
   const current = new URL(location.href);
-  if (!allowed.has(canonical) || current.origin !== new URL(BASE).origin ||
-      current.origin + current.pathname.replace(/index\.html$/, '') !== canonical) return;
+  const currentPage = current.origin + current.pathname.replace(/index\.html$/, '');
+  const expected = currentPage.startsWith(OLD_BASE) ? BASE + currentPage.slice(OLD_BASE.length) : currentPage;
+  if (!allowed.has(canonical) || expected !== canonical) return;
   const disable = 'ga-disable-' + ID;
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const save = value => { try { localStorage.setItem(KEY, value); } catch {} };
@@ -40,8 +43,8 @@
     const tag = window.gtag;
     tag('consent', 'default', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     tag('js', new Date());
-    tag('config', ID, {allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false,page_location:canonical,page_referrer:cleanReferrer(),page_title:document.title,cookie_path:'/fitly-web/'});
-    tag('event','page_view',{page_location:canonical,page_referrer:cleanReferrer(),page_title:document.title});
+    tag('config', ID, {allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false,page_location:currentPage,page_referrer:cleanReferrer(),page_title:document.title,cookie_path:COOKIE_PATH,cookie_domain:location.hostname});
+    tag('event','page_view',{page_location:currentPage,page_referrer:cleanReferrer(),page_title:document.title});
     const js = document.createElement('script');
     js.async = true; js.referrerPolicy = 'no-referrer';
     js.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
@@ -53,8 +56,8 @@
     // Clear first-party GA cookies on the Fitly path when possible.
     for (const name of document.cookie.split(';').map(s=>s.trim().split('=')[0])) {
       if (/^_ga(?:_|$)/.test(name)) {
-        document.cookie = name+'=; Max-Age=0; Path=/fitly-web/; Secure; SameSite=Lax';
-        document.cookie = name+'=; Max-Age=0; Path=/fitly-web/; Domain='+location.hostname+'; Secure; SameSite=Lax';
+        document.cookie = name+'=; Max-Age=0; Path='+COOKIE_PATH+'; Secure; SameSite=Lax';
+        document.cookie = name+'=; Max-Age=0; Path='+COOKIE_PATH+'; Domain='+location.hostname+'; Secure; SameSite=Lax';
       }
     }
   }

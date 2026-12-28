@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Image Redactor — Fitly</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://abdulsami026-crypto.github.io/fitly-web/image-redactor/">
+<link rel="canonical" href="https://fitly.pixelforgestudio.space/image-redactor/">
 <meta name="theme-color" content="#3a54e8">
 <meta name="description" content="Cover sensitive details in a photo or screenshot with solid black blocks and export a flattened PNG, entirely in your browser.">
 <style>
@@ -68,5 +68,5 @@ $('clear').onclick=()=>{boxes=[];start=null;preview=null;render();updateMessage(
 $('download').onclick=()=>{if(!image||!boxes.length||exporting)return;const current=generation;preview=null;start=null;render();exporting=true;controls();message('Preparing flattened PNG…');
  try{canvas.toBlob(blob=>{if(current!==generation)return;exporting=false;controls();if(!blob){message('Could not create PNG. Try a smaller image.',true);return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fitly-redacted.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);message('PNG prepared. Open the downloaded image and inspect it before sharing.')},'image/png')}catch(e){exporting=false;controls();message('Could not export this image.',true)}};
 </script>
-<script src="../js/analytics.js?v=1" defer></script>
+<script src="../js/analytics.js?v=2" defer></script>
 </body></html>
