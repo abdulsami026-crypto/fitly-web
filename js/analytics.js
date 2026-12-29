@@ -1,7 +1,8 @@
 /* Fitly optional analytics. No Google script or request before explicit consent. */
 (() => {
   'use strict';
-  const ID = 'G-EHP805BEMS';
+  const ID = location.hostname === 'fitly.pixelforgestudio.space' ? 'G-DPWJJVHP1S' : location.hostname === 'abdulsami026-crypto.github.io' ? 'G-EHP805BEMS' : null;
+  if(!ID || location.protocol!=='https:') return;
   const BASE = 'https://fitly.pixelforgestudio.space/';
   const OLD_BASE = 'https://abdulsami026-crypto.github.io/fitly-web/';
   const COOKIE_PATH = location.hostname === 'abdulsami026-crypto.github.io' ? '/fitly-web/' : '/';
