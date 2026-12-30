@@ -5,7 +5,7 @@ import json
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://abdulsami026-crypto.github.io/fitly-web/"
+BASE = "https://fitly.pixelforgestudio.space/"
 
 class Page(HTMLParser):
     def __init__(self):
