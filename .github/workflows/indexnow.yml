@@ -1,26 +1,12 @@
-name: IndexNow
-
+name: IndexNow (custom domain)
 on:
   push:
     branches: [main]
-    paths:
-      - '**/*.html'
-      - 'css/**'
-      - 'js/**'
-      - 'fonts/**'
-      - 'sw.js'
-      - 'manifest.webmanifest'
-      - 'icon.svg'
-      - 'og.png'
-      - 'sitemap.xml'
-      - '5a3408d812df75734b15fcdfc9c992d5.txt'
-      - 'scripts/indexnow.py'
-      - '.github/workflows/indexnow.yml'
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
+  checks: read
 
 jobs:
   notify-search-engines:
@@ -33,7 +19,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Wait for successful deployment and submit changed URLs
+      - name: Wait for Cloudflare and notify IndexNow
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/indexnow.py
