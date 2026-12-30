@@ -88,18 +88,20 @@ def verify_live(expected):
     key = Path(KEY_FILE).read_text(encoding="utf-8").strip()
     if key != KEY_FILE.removesuffix(".txt"):
         raise SystemExit("IndexNow key file doesn't match its filename.")
-    for _ in range(12):
+    headers = {"User-Agent": "PixelForge-IndexNow/1.0", "Accept": "*/*", "Cache-Control": "no-cache"}
+    for attempt in range(12):
         try:
-            with urlopen(KEY_LOCATION, timeout=15) as response:
+            with urlopen(Request(KEY_LOCATION, headers=headers), timeout=15) as response:
                 public_key = response.read(1024).decode("utf-8").strip()
                 key_host = urlsplit(response.geturl()).netloc
-            with urlopen(SITE + "sitemap.xml", timeout=15) as response:
+            with urlopen(Request(SITE + "sitemap.xml", headers=headers), timeout=15) as response:
                 live = sitemap_urls(response.read())
                 sitemap_host = urlsplit(response.geturl()).netloc
             if key_host == HOST and sitemap_host == HOST and public_key == key and live == expected:
                 return key
-        except (URLError, ET.ParseError, UnicodeDecodeError):
-            pass
+            print(f"Verification attempt {attempt + 1}: key match={public_key == key}, sitemap match={live == expected}, correct hosts={key_host == HOST and sitemap_host == HOST}", flush=True)
+        except (URLError, ET.ParseError, UnicodeDecodeError) as exc:
+            print(f"Verification attempt {attempt + 1}: {type(exc).__name__}: {exc}", flush=True)
         time.sleep(10)
     raise SystemExit("Public key or sitemap has not reached the canonical custom domain; nothing submitted.")
 
@@ -136,7 +138,7 @@ def main():
             changes = set(git("diff", "--name-only", "--no-renames", "-z", before, "HEAD").split("\0"))
         except subprocess.CalledProcessError:
             raise SystemExit("Cannot inspect previous sitemap; use manual workflow if needed.")
-        urls = changed_urls(changes, old, new, initial=KEY_FILE in changes)
+        urls = changed_urls(changes, old, new, initial=KEY_FILE in changes or "scripts/indexnow.py" in changes)
     print(f"{len(urls)} eligible URL(s)")
     for url in urls:
         print(url)
