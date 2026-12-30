@@ -1,11 +1,11 @@
-"""Verify local HTML navigation and asset paths in the GitHub Pages project."""
+"""Verify local HTML navigation and asset paths in the custom-domain website."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://abdulsami026-crypto.github.io/fitly-web/"
-PREFIX = "/fitly-web/"
+SITE = "https://fitly.pixelforgestudio.space/"
+PREFIX = "/"
 
 class Links(HTMLParser):
     def __init__(self):
@@ -30,7 +30,7 @@ def check():
         context = SITE + (rel[:-10] if rel.endswith("index.html") else rel)
         for link in parser.links:
             url = urlsplit(urljoin(context, link))
-            if url.scheme not in ("http", "https") or url.netloc != "abdulsami026-crypto.github.io":
+            if url.scheme not in ("http", "https") or url.netloc != "fitly.pixelforgestudio.space":
                 continue
             if not url.path.startswith(PREFIX):
                 continue
